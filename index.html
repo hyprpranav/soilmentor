@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Soil Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Smart Soil Monitoring</h1>
+        <p>Crop-based irrigation with ESP32 edge sensing</p>
+      </div>
+      <div class="connection-box">
+        <label for="espIp">ESP32 IP Address</label>
+        <div class="connection-row">
+          <input id="espIp" type="text" placeholder="192.168.1.50" />
+          <button id="connectBtn" type="button" aria-label="Connect to ESP32">&#128279; Connect</button>
+        </div>
+        <p id="connectionStatus" class="status awaiting">Awaiting</p>
+        <p id="connectionHint" class="connection-hint">Enter ESP32 IP and click Connect.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls-grid">
+        <article class="card plant-card">
+          <h2>Crop Selection</h2>
+          <div class="crop-wrap">
+            <select id="cropSelect" aria-label="Select crop type"></select>
+            <div id="thresholdInfo" class="threshold-info"></div>
+          </div>
+          <div class="plant-grow">
+            <div class="pot"></div>
+            <div class="stem"></div>
+            <div class="leaf leaf-left"></div>
+            <div class="leaf leaf-right"></div>
+          </div>
+        </article>
+
+        <article class="card manual-card">
+          <h2>Manual Override</h2>
+          <p id="manualText">Automatic logic active</p>
+          <label class="switch-row">
+            <span>Motor ON/OFF</span>
+            <input id="manualMotor" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>Light ON/OFF</span>
+            <input id="manualLight" type="checkbox" />
+          </label>
+          <button id="resumeAuto" type="button">Resume Auto</button>
+        </article>
+
+        <article class="card detection-card">
+          <h2>Detection Alert</h2>
+          <p class="detect-label">Classification</p>
+          <p id="classification">No movement</p>
+          <p class="detect-label">Buzzer Frequency</p>
+          <p id="buzzerFreq">0 Hz</p>
+          <div class="mini-grid">
+            <div class="mini-box">
+              <span>Object Status</span>
+              <strong id="objectStatus">No object</strong>
+            </div>
+            <div class="mini-box">
+              <span>PIR Status</span>
+              <strong id="pirStatus">No motion</strong>
+            </div>
+            <div class="mini-box">
+              <span>Distance</span>
+              <strong id="distanceValue">-- cm</strong>
+            </div>
+            <div class="mini-box">
+              <span>Living Check</span>
+              <strong id="livingStatus">Unknown</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="card metric-card">
+          <h3>Soil Moisture</h3>
+          <p id="moistureValue" class="metric-value">-- %</p>
+          <div class="mini-box compact">
+            <span>Current Level</span>
+            <strong id="moistureLive">Waiting for data...</strong>
+          </div>
+        </article>
+        <article class="card metric-card">
+          <h3>Selected Crop</h3>
+          <p id="selectedCrop" class="metric-value">--</p>
+        </article>
+        <article class="card metric-card">
+          <h3>Threshold Status</h3>
+          <p id="thresholdStatus" class="metric-value">--</p>
+        </article>
+        <article class="card metric-card">
+          <h3>Motor Status</h3>
+          <p id="motorStatus" class="metric-value">OFF</p>
+          <div id="waterFlow" class="water-flow"></div>
+        </article>
+        <article class="card metric-card light-card">
+          <h3>Light Status</h3>
+          <p id="lightStatus" class="metric-value">OFF</p>
+        </article>
+        <article class="card metric-card">
+          <h3>Ultrasonic Distance</h3>
+          <p id="ultrasonicCardValue" class="metric-value">-- cm</p>
+        </article>
+      </section>
+
+      <section class="card chart-card">
+        <h2>Real-Time Moisture vs Thresholds</h2>
+        <canvas id="moistureChart"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <script src="crops.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
